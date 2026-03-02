@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermosa Elite | Exclusive Access</title>
+    <style>
+        :root {
+            --primary: #ff3385;
+            --secondary: #9d50bb;
+            --dark: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.08);
+            --gold: #ffd700;
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        body {
+            margin: 0;
+            background: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background Glow */
+        #bg-glow {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, var(--secondary), transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        /* Top Navigation */
+        .nav-header {
+            position: absolute;
+            top: 20px;
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Card Setup */
+        .card {
+            width: 95%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .screen { display: none; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        h1 { font-size: 2rem; margin-top: 0; background: linear-gradient(to right, #ff3385, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Voice Visualizer */
+        .voice-bar-container {
+            display: flex; justify-content: center; gap: 4px; margin: 20px 0; height: 50px; align-items: center;
+        }
+        .v-bar { width: 5px; height: 10px; background: var(--primary); border-radius: 5px; animation: pulse 1.2s infinite ease-in-out; }
+        @keyframes pulse { 0%, 100% { height: 10px; opacity: 0.5; } 50% { height: 45px; opacity: 1; background: var(--gold); } }
+
+        .btn {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px 0;
+            width: 100%;
+        }
+
+        .btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 51, 133, 0.3); }
+
+        .quiz-input {
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--primary); background: rgba(0,0,0,0.4); color: white; margin-bottom: 10px; text-align: center;
+        }
+
+        #feedback { font-size: 0.9rem; margin-top: 10px; height: 20px; }
+
+        .secret-badge { font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        
+        #output-text { margin-top: 20px; font-weight: 500; min-height: 50px; color: #eee; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-glow"></div>
+
+    <div class="nav-header">
+        <button class="nav-btn" id="prevBtn" onclick="changeScreen(-1)">← Back</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeScreen(1)">Next →</button>
+    </div>
+
+    <div class="card">
+        <div id="screen1" class="screen active">
+            <span class="secret-badge">Shantel's Private Access</span>
+            <h1>Hola, Hermosa.</h1>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Before Tuesday tries to stress you out, let's recalibrate your vibe.</p>
+            <div style="margin-top: 25px;">
+                <button class="btn" onclick="goToScreen(2)">Start Identity Check</button>
+                <button class="btn" style="opacity: 0.6; font-size: 0.8rem;" onclick="triggerSecret()">Click for a secret</button>
+            </div>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>Memory Test 🧠</h1>
+            <p>Prove it's you. How did we first start talking? (Think Social Media...)</p>
+            <input type="text" id="quiz-ans" class="quiz-input" placeholder="Enter your answer...">
+            <button class="btn" style="background: var(--secondary);" onclick="checkMemory()">Verify Me</button>
+            <div id="feedback"></div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <span class="secret-badge">Identity Confirmed</span>
+            <h1>The Lounge</h1>
+            
+            <div class="voice-bar-container">
+                <div class="v-bar" style="animation-delay: 0s"></div>
+                <div class="v-bar" style="animation-delay: 0.2s"></div>
+                <div class="v-bar" style="animation-delay: 0.4s"></div>
+                <div class="v-bar" style="animation-delay: 0.6s"></div>
+                <div class="v-bar" style="animation-delay: 0.3s"></div>
+                <p style="font-size: 0.7rem; margin-left: 10px;">Acoustic Level: Sweetness Overload</p>
+            </div>
+
+            <button class="btn" onclick="getJoke()">Joke of the Day</button>
+            <button class="btn" onclick="getTruth()">Absolute Truth</button>
+            <button class="btn" style="background: linear-gradient(to right, #ff3385, #9d50bb);" onclick="triggerHug()">Emergency Hug 🫂</button>
+            
+            <div id="output-text">Select an option to see your daily sweetener.</div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 3;
+        let isVerified = false;
+
+        function updateNav() {
+            document.getElementById('prevBtn').disabled = (currentScreen === 1);
+            // Lock 'Next' if they haven't passed the quiz yet on screen 2
+            if (currentScreen === 2 && !isVerified) {
+                document.getElementById('nextBtn').disabled = true;
+            } else {
+                document.getElementById('nextBtn').disabled = (currentScreen === totalScreens);
+            }
+        }
+
+        function changeScreen(dir) {
+            let target = currentScreen + dir;
+            if (target >= 1 && target <= totalScreens) {
+                if (dir === 1 && currentScreen === 2 && !isVerified) return; // Prevent skipping quiz
+                goToScreen(target);
+            }
+        }
+
+        function goToScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+            currentScreen = num;
+            updateNav();
+        }
+
+        function checkMemory() {
+            const ans = document.getElementById('quiz-ans').value.toLowerCase();
+            const feedback = document.getElementById('feedback');
+            
+            if(ans.includes('reel') || ans.includes('instagram') || ans.includes('ig')) {
+                feedback.style.color = "#00ff88";
+                feedback.innerHTML = "Correct! You remember. Accessing the good stuff...";
+                isVerified = true;
+                setTimeout(() => goToScreen(3), 1200);
+            } else {
+                feedback.style.color = "#ff4d4d";
+                feedback.innerHTML = "Not quite. Check your DMs and try again!";
+            }
+        }
+
+        const jokes = [
+            "Why did the sun go to school? To get brighter, but it's pointless because you're already blinding.",
+            "School starts Tuesday. If a teacher asks for your homework, just tell them your voice is too sweet to be interrupted by math.",
+            "I asked the internet for a joke as pretty as you, but it said 404: Not Found.",
+            "Tuesday called. It's scared of you. I told it to be brave.",
+            "Are you a Wi-Fi signal? Because I’m feeling a very strong connection here."
+        ];
+
+        const truths = [
+            "Your voice is my favorite 'song' on repeat.",
+            "You’re the only person I know who can make 'Stressed' look like a luxury aesthetic.",
+            "I’m 100% sure you’re going to walk into school on Tuesday and make everyone else look like background characters.",
+            "Being your friend is the best 'Reel' I ever watched.",
+            "If being Hermosa was a crime, you'd be doing life without parole."
+        ];
+
+        function getJoke() {
+            document.getElementById('output-text').innerHTML = jokes[Math.floor(Math.random() * jokes.length)];
+        }
+
+        function getTruth() {
+            document.getElementById('output-text').innerHTML = truths[Math.floor(Math.random() * truths.length)];
+        }
+
+        function triggerHug() {
+            document.getElementById('output-text').innerHTML = "🫂 Digital Hug Transmitted. School is temporary, your greatness is permanent. You've got this, Shantel.";
+        }
+
+        function triggerSecret() {
+            alert("The secret is: I think you're way more capable than you give yourself credit for. 🤫");
+        }
+
+        updateNav();
+    </script>
+</body>
+</html>
